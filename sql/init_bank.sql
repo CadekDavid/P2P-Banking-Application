@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS bank_system_db;
+USE bank_system_db;
+
+CREATE TABLE IF NOT EXISTS accounts (
+    account_number VARCHAR(50) PRIMARY KEY,
+    balance DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS transaction_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    command VARCHAR(255),
+    response TEXT,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
